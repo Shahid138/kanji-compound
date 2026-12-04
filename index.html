@@ -28,6 +28,7 @@
 --onsel:light-dark(#ffffff,#0e0e10);--selbg:light-dark(#e6e6ea,#26262b);
 --on:light-dark(#0f7a8a,#5ccfdf);--onbg:light-dark(#dff2f4,#10292d);
 --kun:light-dark(#a96a00,#f2b84f);--kunbg:light-dark(#f8edd7,#2e2410);
+--n3:light-dark(#6a4bc4,#b8a3ff);--n3bg:light-dark(#ece6fb,#231c38);
 --ok:light-dark(#2d7a4f,#6fd19a);
 --btn:light-dark(#eeeef1,#26262b);--btnh:light-dark(#e3e3e8,#303036);--btnline:light-dark(#d2d2d8,#3a3a41);
 --mincho:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
@@ -112,6 +113,8 @@ body.navhidden .hb.show{display:grid}
 .k.known .g::after{content:"";position:absolute;top:7px;right:8px;width:6px;height:6px;border-radius:50%;background:var(--ok)}
 .k .lt{position:absolute;top:5px;left:7px;font-size:10px;color:var(--mute)}
 .empty{padding:28px 18px;color:var(--mute);font-size:14px}
+.kgrid .empty{grid-column:1/-1}
+.brand small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.brand>span:nth-child(2){min-width:0;flex:1}
 
 /* ---------- entry ---------- */
 .entry{background:var(--raise);overflow:auto;display:flex;flex-direction:column;container-type:inline-size;container-name:entry}
@@ -441,14 +444,70 @@ label.btn{cursor:pointer}
 .simk.weak small{color:var(--kun);font-size:10.5px}
 .rsel{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .part.sm{min-height:40px;padding:4px 10px 4px 6px}.part.sm .ps{font-size:22px;width:26px}
-.rgrid{display:flex;flex-direction:column;gap:6px}
-.rg{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
-.rn{width:26px;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.rgrid{display:flex;flex-direction:column;gap:0}
+.rg{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;border-top:1px solid var(--line2)}
+.rg:first-child{border-top:0}
+.rn{font-size:12px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums;text-align:right;padding-top:11px}
+.rps{display:flex;flex-wrap:wrap;gap:4px}
 .rp{width:40px;height:40px;border:1px solid var(--btnline);background:var(--btn);border-radius:7px;font-size:21px;font-weight:600;padding:0}
 .rp:hover:not(:disabled){background:var(--btnh)}
 .rp[aria-pressed=true]{background:var(--ink);color:var(--raise);border-color:var(--ink)}
 .rp:disabled{opacity:.25;cursor:default}
 .play.sm{width:34px;height:34px}
+/* ---------- conjugation ---------- */
+.conj h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ckind{font-size:12px;font-weight:600;color:var(--on);background:var(--onbg);border-radius:20px;padding:2px 10px}
+.cnote{margin:0 0 10px}
+.cgrp{margin-top:14px}
+.cgrp h4{margin:0 0 6px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;color:var(--ink2)}
+.lvtag{font-size:11px;font-weight:700;color:var(--raise);background:var(--c,var(--ink2));border-radius:5px;padding:1px 7px}
+.cgrp.l5{--c:var(--on);--cb:var(--onbg)}.cgrp.l4{--c:var(--kun);--cb:var(--kunbg)}.cgrp.l3{--c:var(--n3);--cb:var(--n3bg)}
+.cgrp ul{border-left:3px solid var(--cb,var(--line2));padding-left:10px!important}
+.cw .en{color:var(--c);background:var(--cb);border-radius:4px;padding:0 2px;margin-left:1px}
+.cr .en{color:var(--c);font-weight:700}
+.cro .en{color:var(--c)}
+.clegend{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:12.5px;color:var(--ink2);margin:2px 0 4px}
+.clegend .cw{font-size:17px}
+.cgrp ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:0 28px}
+.cf{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,1.2fr) minmax(0,.9fr) 34px;gap:4px 12px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--line2);border-radius:6px}
+.cf.hl{background:var(--selbg);box-shadow:inset 3px 0 0 var(--sel)}
+.cl{display:flex;flex-direction:column;line-height:1.3}.cl b{font-size:13.5px;font-weight:600}.cl small{font-size:11.5px;color:var(--mute)}
+.cj{display:flex;flex-direction:column;line-height:1.25}.cw{font:600 19px var(--mincho)}.cr{font-size:12.5px;color:var(--ink2)}
+.cro{font-size:12.5px;color:var(--mute);overflow-wrap:anywhere}
+@container entry (max-width:600px){.cf{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px}.cro{display:none}}
+/* ---------- conjugation page ---------- */
+.cjb{margin-top:4px;border:1px solid var(--btnline);background:var(--btn);border-radius:6px;font-size:11.5px;font-weight:600;padding:2px 8px;color:var(--ink2)}
+.cjb:hover{background:var(--btnh);color:var(--ink)}
+.cjtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cjtools .search{flex:1 1 240px}
+.cjlay{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:24px;align-items:start}
+.cjside{position:sticky;top:0}
+.cjside .sub2{margin:0 0 6px}
+.cjlist{list-style:none;margin:0;padding:0;max-height:calc(100vh / var(--z) - 260px);overflow:auto;border:1px solid var(--line2);border-radius:10px;padding:4px}
+.cjlist button{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 10px;text-align:left;border:0;background:none;border-radius:7px;padding:7px 8px;align-items:baseline}
+.cjlist button:hover{background:var(--line2)}
+.cjlist button[aria-current=true]{background:var(--ink);color:var(--raise)}
+.cjlist button[aria-current=true] .r,.cjlist button[aria-current=true] .m,.cjlist button[aria-current=true] .kd{color:var(--raise);opacity:.75}
+.cjlist .mc{font:600 20px/1.3 var(--mincho);grid-row:span 2}.cjlist .r{font-size:13px;color:var(--ink2)}.cjlist .kd{font-size:10.5px;color:var(--mute);white-space:nowrap}
+.cjlist .m{grid-column:2/-1;font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cjhead{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:4px}
+.cjhead p{margin:4px 0 0;color:var(--ink2)}
+.wbig.sm{font-size:clamp(40px,5vw,60px)}.wbig.sm rt{font:600 14px var(--sans)}.wbig.sm rt.on{color:var(--on)}.wbig.sm rt.kun{color:var(--kun)}
+.cjtab .conj>h3{margin-top:10px}
+@container entry (max-width:860px){.cjlay{grid-template-columns:minmax(0,1fr)}.cjside{position:static}.cjlist{max-height:260px}}
+/* ---------- sidebar sections + level selector ---------- */
+.lvseg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.lvb{position:relative;border:1px solid var(--btnline);background:var(--btn);border-radius:8px;min-height:36px;padding:4px 0 7px;font-size:13px;overflow:hidden}
+.lvb:hover{background:var(--btnh)}
+.lvb b{font-weight:700}
+.lvb i{position:absolute;left:0;bottom:0;height:3px;background:var(--ok)}
+.lvb[aria-pressed=true]{background:var(--ink);color:var(--raise);border-color:var(--ink)}
+.lvpick .seg{flex-wrap:wrap}
+body.noidx .index,body.noidx #rz2{display:none}
+body.noidx .app{grid-template-columns:var(--w1) 0 minmax(0,1fr)}
+body.noidx.navhidden .app{grid-template-columns:0 0 minmax(0,1fr)}
+body.noidx.navhidden .hb.fab{display:grid;left:14px;right:auto;top:14px;box-shadow:none}
+body.noidx.navhidden .entry{padding-left:44px}
 /* ---------- pane-width layouts (the panes can be resized) ---------- */
 @container entry (max-width:860px){
  .ehead{grid-template-columns:auto minmax(0,1fr);gap:22px}
@@ -466,6 +525,8 @@ label.btn{cursor:pointer}
  .app{grid-template-columns:var(--w2) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
  .side{grid-area:1/1/2/3}.index{grid-area:2/1}.entry{grid-area:2/2}
  body.navhidden .app{grid-template-columns:var(--w2) minmax(0,1fr)}
+ body.noidx .app{grid-template-columns:0 minmax(0,1fr)}
+ body.noidx .entry{grid-column:1/-1}
  #rz1{display:none}#rz2{grid-column:2;grid-row:2}
  .side{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;padding:10px 14px;gap:10px 18px;border-right:0;border-bottom:1px solid var(--line);overflow:visible}
  .side .grp h3,.credit,.brand small{display:none}
@@ -502,13 +563,18 @@ label.btn{cursor:pointer}
 <div class="app">
  <aside class="side">
   <div class="brand"><span class="mk">漢</span><span><b>JLPT Kanji</b><small>Kanji and compounds</small></span><button class="hb" data-navt aria-label="Hide menu" title="Hide menu (Ctrl+B)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
-  <div class="grp"><h3>Level</h3><div class="lvls" id="levels" role="group" aria-label="JLPT level"></div></div>
-  <div class="grp"><h3>Study</h3><div class="navs">
+  <div class="grp"><h3>Learn</h3><div class="navs">
+   <button class="nav" id="nav-kanji" title="Kanji" data-view="kanji"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8h8M12 8v9M8.5 13h7"/></svg>Kanji<kbd>K</kbd></button>
+   <button class="nav" id="nav-conj" title="Conjugation" data-view="conj"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h10M4 12h7M4 17h10"/><path d="m16 9 4 3-4 3"/></svg>Conjugation<kbd>C</kbd></button>
+   <button class="nav" id="nav-parts" title="Find by parts" data-view="radicals"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><path d="M17 13v8M13 17h8"/></svg>Find by parts</button>
+  </div></div>
+  <div class="grp"><h3>Practice</h3><div class="navs">
    <button class="nav" id="nav-review" title="Review"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="5" width="13" height="15" rx="2"/><path d="M8 2h10a2 2 0 0 1 2 2v13"/></svg>Review<span class="badge" id="dueBadge" hidden>0</span><kbd>R</kbd></button>
    <button class="nav" id="nav-quiz" title="Quiz"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14"/><path d="M12 17.5h.01"/></svg>Quiz<kbd>Q</kbd></button>
-   <button class="nav" id="nav-progress" title="Progress" data-view="progress"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progress</button>
    <button class="nav" id="nav-weak" title="Weak kanji" data-view="weak"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg>Weak kanji<span class="badge soft" id="weakBadge" hidden>0</span></button>
-   <button class="nav" id="nav-parts" title="Find by parts" data-view="radicals"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><path d="M17 13v8M13 17h8"/></svg>Find by parts</button>
+  </div></div>
+  <div class="grp"><h3>Track</h3><div class="navs">
+   <button class="nav" id="nav-progress" title="Progress" data-view="progress"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progress</button>
   </div></div>
   <div class="foot">
    <button class="nav" id="nav-settings" title="Settings and backup"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings and backup</button>
@@ -520,6 +586,7 @@ label.btn{cursor:pointer}
    <div class="srch"><button class="hb show" data-navt aria-label="Show menu" title="Show menu (Ctrl+B)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
    <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input id="q" type="search" placeholder="Kanji, meaning or reading" autocomplete="off" aria-label="Search kanji"><span class="kb">/</span></label></div>
+   <div class="lvseg" id="levels" role="group" aria-label="JLPT level"></div>
    <div class="irow"><span><b id="gtitle">Loading</b> <span id="ptext"></span></span>
     <div class="dd r" data-dd="idx"><button class="ddb icon" aria-haspopup="true" aria-expanded="false" aria-label="Index options" title="Index options"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18M6 12h12M10 19h4"/></svg></button>
      <div class="ddm" role="menu" aria-label="Index options"><h4>Kanji index</h4><button class="ddo" role="menuitemcheckbox" data-ddv="hideKnown" tabindex="-1" id="o-hideKnown"><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Hide learned kanji</span></button><button class="ddo" role="menuitemcheckbox" data-ddv="byStroke" tabindex="-1" id="o-byStroke"><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Sort by stroke count</span></button></div></div></div>
@@ -534,6 +601,7 @@ label.btn{cursor:pointer}
 <button class="hb fab" data-navt aria-label="Show menu" title="Show menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <div class="toast" id="toast" role="status"></div>
 <script src="wanakana.min.js"></script>
+<script src="conj.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -542,7 +610,7 @@ const store={get(k,d){try{const v=localStorage.getItem('jlptk.'+k);return v==nul
 const LV=[5,4,3,2,1];
 const SPK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a8 8 0 0 1 0 11"/></svg>';
 let K=[],KM=new Map(),W=[],WI=new Map(),IDX=new Map(),ST=null;
-let st={tab:store.get('tab','words'),rsel:[],wordR:null,layout:store.get('layout','list'),hideMean:store.get('hideMean',false),view:'kanji',part:null,word:null,level:store.get('level',5),cur:store.get('cur',null),q:'',mode:store.get('mode','comp'),maxLv:store.get('maxLv',1),jlptOnly:store.get('jlptOnly',false),rmode:store.get('rmode','ruby'),sort:store.get('sort','freq'),page:0,rf:null};
+let st={cjType:store.get('cjType','verb'),cjLv:null,cjQ:'',cjSel:null,cjFrom:null,tab:store.get('tab','words'),rsel:[],wordR:null,layout:store.get('layout','list'),hideMean:store.get('hideMean',false),view:'kanji',part:null,word:null,level:store.get('level',5),cur:store.get('cur',null),q:'',mode:store.get('mode','comp'),maxLv:store.get('maxLv',1),jlptOnly:store.get('jlptOnly',false),rmode:store.get('rmode','ruby'),sort:store.get('sort','freq'),page:0,rf:null};
 let known=new Set(store.get('known',[])),revealed=new Set();
 const hideKnown={checked:store.get('hideKnown',false)},byStroke={checked:store.get('byStroke',false)};
 function idxOpts(){[['hideKnown',hideKnown],['byStroke',byStroke]].forEach(([id,o])=>{const b=document.getElementById('o-'+id);if(b){b.setAttribute('aria-checked',String(o.checked));b.setAttribute('aria-selected',String(o.checked))}})}
@@ -664,7 +732,9 @@ const rkey=u=>u.irr?'irr':u.r;
 /* index */
 function levels(){
  $('#levels').innerHTML=LV.map(n=>{const L=K.filter(k=>k[1]===n),kn=L.filter(k=>known.has(k[0])).length;
-  return `<button class="lv" data-lv="${n}" aria-pressed="${!st.q&&st.level===n}"><span class="n">N${n}</span><span class="m"><i style="width:${L.length?100*kn/L.length:0}%"></i></span><span class="c">${kn}/${L.length}</span></button>`}).join('')}
+  return `<button class="lvb" data-lv="${n}" aria-pressed="${!st.q&&st.level===n}" title="N${n}: ${kn} of ${L.length} kanji learned"><b>N${n}</b><i style="width:${L.length?100*kn/L.length:0}%"></i></button>`}).join('');
+ document.querySelectorAll('.lvpick').forEach(el=>el.innerHTML=lvPick())}
+const lvPick=()=>`<div class="seg" role="group" aria-label="JLPT level">${LV.map(n=>`<button data-setlv="${n}" aria-pressed="${st.level===n}">N${n}</button>`).join('')}</div>`;
 function kanjiList(){return list()}
 function list(){
  let L;
@@ -676,10 +746,10 @@ function list(){
  if(byStroke.checked)L=[...L].sort((a,b)=>a[2]-b[2]);
  return L}
 function grid(){
- const L=list(),ws=st.q?wordSearch(st.q.trim()):[];
- if(st.q){$('#gtitle').textContent=`${L.length} kanji${ws.length?`, ${ws.length}${ws.length>=40?'+':''} word${ws.length===1?'':'s'}`:''}`;$('#ptext').textContent='All levels'}
+ const L=list(),ws=st.q?wordSearch(st.q.trim()):[],cs=st.q?conjSearch(st.q.trim()):[];
+ if(st.q){$('#gtitle').textContent=[cs.length?`${cs.length} conjugated form${cs.length>1?'s':''}`:'',L.length||!(cs.length||ws.length)?`${L.length} kanji`:'',ws.length?`${ws.length}${ws.length>=40?'+':''} word${ws.length===1?'':'s'}`:''].filter(Boolean).join(', ');$('#ptext').textContent='All levels'}
  else{const base=K.filter(k=>k[1]===st.level),kn=base.filter(k=>known.has(k[0])).length;$('#gtitle').textContent=`N${st.level} kanji`;$('#ptext').textContent=`${kn} of ${base.length} learned`}
- $('#kgrid').innerHTML=L.length?L.map(k=>`<button class="k${known.has(k[0])?' known':''}" data-k="${esc(k[0])}" aria-current="${k[0]===st.cur}" aria-label="${esc(k[0])} ${esc(k[4][0]||'')}">${st.q?`<span class="lt">N${k[1]}</span>`:''}<span class="g" lang="ja">${esc(k[0])}</span><span class="w">${esc((k[4][0]||'').toLowerCase())}</span></button>`).join('')+(ws.length?`<div class="wres"><h4>Words</h4>${ws.map(w=>`<button data-w="${esc(w[0])}"><span class="mc" lang="ja">${esc(w[0])}</span><span class="r" lang="ja">${esc(w[1])}</span><span class="m">${esc(gloss(w))}</span></button>`).join('')}</div>`:''):ws.length?`<div class="wres"><h4>Words</h4>${ws.map(w=>`<button data-w="${esc(w[0])}"><span class="mc" lang="ja">${esc(w[0])}</span><span class="r" lang="ja">${esc(w[1])}</span><span class="m">${esc(gloss(w))}</span></button>`).join('')}</div>`:`<div class="empty">${hideKnown.checked&&!st.q?'You’ve learned every kanji in this level. Turn off “Hide learned” to review them.':'No JLPT kanji match that search. Try a meaning in English or a reading in kana.'}</div>`}
+ $('#kgrid').innerHTML=(cs.length?`<div class="wres cres"><h4>Conjugated form</h4>${cs.map(h=>{const w=W[h.i];return `<button data-w="${esc(w[0])}" data-wr="${esc(w[1])}" data-ck="${esc(h.key)}"><span class="mc" lang="ja">${esc(w[0])}</span><span class="r" lang="ja">${esc(w[1])}</span><span class="m">${esc(h.label)} of ${esc(w[0])} · ${esc(gloss(w))}</span></button>`}).join('')}</div>`:'')+(L.length?L.map(k=>`<button class="k${known.has(k[0])?' known':''}" data-k="${esc(k[0])}" aria-current="${k[0]===st.cur}" aria-label="${esc(k[0])} ${esc(k[4][0]||'')}">${st.q?`<span class="lt">N${k[1]}</span>`:''}<span class="g" lang="ja">${esc(k[0])}</span><span class="w">${esc((k[4][0]||'').toLowerCase())}</span></button>`).join('')+(ws.length?`<div class="wres"><h4>Words</h4>${ws.map(w=>`<button data-w="${esc(w[0])}"><span class="mc" lang="ja">${esc(w[0])}</span><span class="r" lang="ja">${esc(w[1])}</span><span class="m">${esc(gloss(w))}</span></button>`).join('')}</div>`:''):ws.length?`<div class="wres"><h4>Words</h4>${ws.map(w=>`<button data-w="${esc(w[0])}"><span class="mc" lang="ja">${esc(w[0])}</span><span class="r" lang="ja">${esc(w[1])}</span><span class="m">${esc(gloss(w))}</span></button>`).join('')}</div>`:cs.length?'':`<div class="empty">${hideKnown.checked&&!st.q?'You’ve learned every kanji in this level. Turn off “Hide learned” to review them.':'No JLPT kanji match that search. Try a meaning in English or a reading in kana.'}</div>`)}
 
 /* entry */
 function wordsFor(c,o=st){
@@ -764,10 +834,10 @@ function wordRow(w,c,n){
  const top=st.rmode==='ruby'?tag.replace('class="use','style="margin-left:0" class="use'):hid?`<button class="reveal" data-rev="${esc(w[0])}" data-r="${esc(w[1])}">Show reading</button><span hidden>${line}${tag}</span>`:line+tag;
  return `<li class="wr" data-w="${esc(w[0])}" data-wr2="${esc(w[1])}" title="Open word details"><span class="rk">${n}</span><span class="wd" lang="ja">${wd}</span>
   <span class="info"><span>${top}</span>${mean(w)}</span>
-  <span class="fq">${freqMeter(w)}<span class="lvl">${w[3]?'N'+w[3]+' vocabulary':''}</span></span>
+  <span class="fq">${freqMeter(w)}<span class="lvl">${w[3]?'N'+w[3]+' vocabulary':''}</span>${w[8]&&/[giskan]/.test(w[8])?`<button class="cjb" data-cj="${esc(w[0])}" data-cjr="${esc(w[1])}" title="See every form of ${esc(w[0])}">Conjugate</button>`:''}</span>
   <button class="play" data-say="${esc(w[1])}" aria-label="Play ${esc(w[1])}" title="Listen">${SPK}</button></li>`}
 function entry(){
- if(st.view==='word')return wordView();if(st.view==='progress')return progressView();if(st.view==='weak')return weakView();if(st.view==='radicals')return radView();
+ if(st.view==='word')return wordView();if(st.view==='progress')return progressView();if(st.view==='weak')return weakView();if(st.view==='radicals')return radView();if(st.view==='conj')return conjView();
  const el=$('#entry');const k=KM.get(st.cur);
  if(!k){el.innerHTML=`<div class="empty">Choose a kanji from the index to see its readings and compounds.</div>`;return}
  const [c,lv,strokes,freq,mean,on,kun,grade]=k;
@@ -818,7 +888,7 @@ function entry(){
  ${all.length?(st.layout==='tiles'?tilesHtml(all,c):`<ul class="words">${show.map((w,i)=>wordRow(w,c,from+i+1)).join('')}</ul>${pager(pages,all.length,from,show.length)}`):`<p class="empty" style="padding:28px clamp(20px,3vw,44px)">No words match these filters. Remove a filter above, or choose “All”.</p>`}`}
  <div style="height:24px"></div>`;
  requestAnimationFrame(animate)}
-function open(c){if(!isK(c))return;st.view='kanji';setTimeout(navState);st.part=null;st.cur=c;st.rf=null;st.page=0;revealed.clear();store.set('cur',c);document.body.classList.add('detail');grid();entry();
+function open(c){if(!isK(c))return;st.view='kanji';layoutMode();setTimeout(navState);st.part=null;st.cur=c;st.rf=null;st.page=0;revealed.clear();store.set('cur',c);document.body.classList.add('detail');grid();entry();
  if(narrow())scrollTo({top:0});else $('#entry').scrollTop=0;
  const b=document.querySelector(`.k[data-k="${CSS.escape(c)}"]`);if(b)b.scrollIntoView({block:'nearest'})}
 
@@ -889,6 +959,7 @@ function startReview(){
   <div class="kpis"><div><b>${dk}</b><span>kanji due</span></div><div><b>${dw}</b><span>words due</span></div><div><b>${nw.length}</b><span>new N${st.level} kanji</span></div></div>
   <p class="lead">${due.length+nw.length?`Grade each card honestly. The app brings it back just before you’d forget it.`:`Nothing is due${next?`. Next review in ${next-DAY()} day${next-DAY()>1?'s':''}`:''}.`}</p>
   <div class="row">${due.length+nw.length?`<button class="btn pri" data-m="go">Start review <kbd>Enter</kbd></button>`:`<button class="btn pri" data-m="more">Learn ${Math.min(5,newList(5).length)} more kanji</button>`}<button class="btn" data-m="cram">Practise N${st.level} without scheduling</button></div>
+  <div class="qset"><span>New kanji come from</span><div class="lvpick">${lvPick()}</div></div>
   <p class="hint">Add words to your reviews from any word page.</p>
  </div>`;
  sess={mode:'srs',queue:[...due.map(x=>({t:x.t,id:x.id})),...nw.map(c=>({t:'k',id:c,isNew:true}))],i:0,total:due.length+nw.length,again:0,done:0}}
@@ -973,11 +1044,12 @@ function quizStart(){
  const pool=quizPool();
  el.innerHTML=`${mhead('Quiz')}
  <div class="face start">
-  <p class="lead">Questions use common words built from N${st.level} kanji and easier ones (${pool.length} words). Change the level in the sidebar.</p>
+  <div class="qset"><span>Level</span><div class="lvpick">${lvPick()}</div></div>
+  <p class="lead">Questions use common words built from N${st.level} kanji and easier ones (${pool.length} words).</p>
   <div class="qset"><span>Question type</span><div class="qtypes">${QT.map(([v,t,d])=>`<button data-qo="type:${v}" aria-pressed="${qopt.type===v}"><b>${t}</b><small>${d}</small></button>`).join('')}</div></div>
   <div class="qset"><span>Length</span><div class="seg" role="group">${[10,20,30].map(v=>`<button data-qo="len:${v}" aria-pressed="${qopt.len===v}">${v} questions</button>`).join('')}</div></div>
   <div class="row"><button class="btn pri" data-m="qgo" ${pool.length<8?'disabled':''}>Start quiz <kbd>Enter</kbd></button></div>
-  ${pool.length<8?'<p class="hint">Not enough words at this level yet. Pick a higher level in the sidebar.</p>':''}
+  ${pool.length<8?'<p class="hint">Not enough words at this level yet. Pick another level above.</p>':''}
  </div>`}
 function quizGo(retry){
  const pool=quizPool();const mixT=['typ','mean','kread','rev'];let src;
@@ -1105,8 +1177,11 @@ function modalKey(e){
  if(/^[1-4]$/.test(e.key))grade(+e.key);else if(e.key===' '||e.key==='Enter'){e.preventDefault();grade(3)}}
 
 /* ---------- page views (progress, weak kanji, find by parts, word) ---------- */
-function showView(v){st.view=v;document.body.classList.add('detail');navState();entry();$('#entry').scrollTop=0;if(narrow())scrollTo({top:0})}
-function navState(){document.querySelectorAll('.nav[data-view]').forEach(b=>b.setAttribute('aria-current',String(st.view===b.dataset.view)))}
+const NOIDX=['conj','progress','weak','radicals'];
+function layoutMode(){document.body.classList.toggle('noidx',NOIDX.includes(st.view))}
+function showView(v){if(v==='kanji'){st.view='kanji';layoutMode();navState();if(narrow()){document.body.classList.remove('detail');grid();scrollTo({top:0});return}entry();$('#entry').scrollTop=0;return}
+ st.view=v;layoutMode();document.body.classList.add('detail');navState();entry();$('#entry').scrollTop=0;if(narrow())scrollTo({top:0})}
+function navState(){const v=st.view==='word'?'kanji':st.view;document.querySelectorAll('.nav[data-view]').forEach(b=>b.setAttribute('aria-current',String(v===b.dataset.view)))}
 function streak(){let d=DAY(),n=0;const has=x=>act[x]&&act[x].some(v=>v>0);if(!has(d))d--;while(has(d)){n++;d--}return n}
 function progressView(){
  const el=$('#entry'),t=DAY(),today=act[t]||[0,0,0,0],did=today[0]+today[1];
@@ -1129,7 +1204,7 @@ function progressView(){
    <div class="legend2"><span><i class="lc"></i>Cards reviewed</span><span><i class="lq"></i>Quiz questions</span><span><i class="lg"></i>Daily goal (${cfg.goal})</span></div></section>
   <section class="pvs"><h3>By level</h3><div class="lvt">${lvRows.map(r=>`<div class="lvr"><b>N${r.n}</b><div class="sb">${[['k',r.kn],['r',r.rv],['n',r.t-r.kn-r.rv]].filter(x=>x[1]>0).map(x=>`<i class="${x[0]}" style="flex:${x[1]}"></i>`).join('')}</div><span>${r.kn} learned · ${r.rv} in review · ${r.t-r.kn-r.rv} not started</span></div>`).join('')}</div>
    <div class="legend2"><span><i class="lk"></i>Learned</span><span><i class="lr"></i>In review</span><span><i class="ln"></i>Not started</span></div></section>
-  <section class="pvs"><h3>Study next in N${st.level}</h3>
+  <section class="pvs"><h3>Study next in N${st.level}</h3><div class="lvpick" style="margin-bottom:10px">${lvPick()}</div>
    <div class="nextk">${next.length?next.map(c=>{const k=KM.get(c);return `<button class="simk" data-k="${esc(c)}"><span class="mc" lang="ja">${esc(c)}</span><span>${esc((k[4][0]||'').toLowerCase())}</span></button>`}).join(''):`<p class="sub2">You’ve started every N${st.level} kanji.</p>`}</div></section>
  </div>`;
  const fig=$('#actfig');const draw=()=>{const Wd=fig.clientWidth,H=fig.clientHeight,pad=24,max=Math.max(cfg.goal,...vals.map(v=>v[0]+v[1]),1),bw=(Wd-pad)/30;
@@ -1160,9 +1235,9 @@ function radView(){
   <header class="pvh"><h2>Find kanji by parts</h2><p>Pick the parts you can see in a kanji. The list narrows with each part, and parts that can’t combine are dimmed.</p></header>
   <div class="rsel">${sel.length?sel.map(p=>`<button class="part sm" data-rad="${esc(p)}" aria-pressed="true"><span class="ps mc" lang="ja">${esc(p)}</span><span class="pn">${esc((PARTS.rad[p]||[])[2]||'')}</span><span aria-hidden="true">✕</span></button>`).join('')+'<button class="link" id="rad-clear">Clear all</button>':'<p class="sub2">No parts chosen yet.</p>'}</div>
   ${sel.length?`<section class="pvs"><h3>${res.length} matching kanji</h3>${res.length?`<div class="nextk">${res.slice(0,120).map(k=>`<button class="simk" data-k="${esc(k[0])}"><span class="mc" lang="ja">${esc(k[0])}</span><span>${esc((k[4][0]||'').toLowerCase())}</span><small>N${k[1]}</small></button>`).join('')}</div>`:'<p class="sub2">No JLPT kanji has all of these parts. Remove one.</p>'}</section>`:''}
-  <section class="pvs"><h3>Parts by stroke count</h3><div class="rgrid">${Object.keys(groups).sort((a,b)=>a-b).map(n=>`<div class="rg"><span class="rn">${n}</span>${groups[n].map(p=>{const on=sel.includes(p),dis=sel.length&&!on&&!possible.has(p);return `<button class="rp mc" data-rad="${esc(p)}" aria-pressed="${on}" ${dis?'disabled':''} title="${esc((PARTS.rad[p]||[])[2]||p)}" lang="ja">${esc(p)}</button>`}).join('')}</div>`).join('')}</div></section>
+  <section class="pvs"><h3>Parts by stroke count</h3><div class="rgrid">${Object.keys(groups).sort((a,b)=>a-b).map(n=>`<div class="rg"><span class="rn" title="${n} stroke${n>1?'s':''}">${n}</span><div class="rps">${groups[n].map(p=>{const on=sel.includes(p),dis=sel.length&&!on&&!possible.has(p);return `<button class="rp mc" data-rad="${esc(p)}" aria-pressed="${on}" ${dis?'disabled':''} title="${esc((PARTS.rad[p]||[])[2]||p)}" lang="ja">${esc(p)}</button>`}).join('')}</div></div>`).join('')}</div></section>
  </div>`}
-function openWord(word,reading){const i=reading?W.findIndex(x=>x[0]===word&&x[1]===reading):WI.get(word);if(i==null||i<0)return;st.view='word';st.word=W[i][0];st.wordR=W[i][1];document.body.classList.add('detail');navState();entry();$('#entry').scrollTop=0;if(narrow())scrollTo({top:0})}
+function openWord(word,reading){const i=reading?W.findIndex(x=>x[0]===word&&x[1]===reading):WI.get(word);if(i==null||i<0)return;st.view='word';layoutMode();st.word=W[i][0];st.wordR=W[i][1];document.body.classList.add('detail');navState();entry();$('#entry').scrollTop=0;if(narrow())scrollTo({top:0})}
 function wordView(){
  const el=$('#entry');const w=W.find(x=>x[0]===st.word&&(!st.wordR||x[1]===st.wordR))||W[WI.get(st.word)];if(!w){st.view='kanji';return entry()}
  const a=align(w[0],w[1]),ks=[...new Set([...w[0]].filter(isK))],inRev=!!srsW[wkey(w)];
@@ -1178,11 +1253,12 @@ function wordView(){
     <ol class="senses">${senses.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
     <div class="facts"><span class="fq inl">${freqMeter(w)}</span>${w[3]?`<span><b>N${w[3]}</b>vocabulary</span>`:''}${a?'':'<span class="use irr" style="margin:0">special reading</span>'}${w[6]?'<span class="use irr" style="margin:0">usually written in kana</span>':''}</div>
     <div class="row left"><button class="btn ${inRev?'learned':'pri'}" id="wrev">${inRev?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>In my reviews':'Add to my reviews'}</button>${homo.length?`<span class="sub2" style="margin:0">Also read ${homo.map(x=>`<button class="link" data-w="${esc(x[0])}" data-wr="${esc(x[1])}">${esc(x[1])}</button>`).join(', ')}</span>`:''}</div></div></header>
+  ${conjSection(w)}
   <section class="pvs"><h3>Example sentences</h3><div id="sents"><p class="sub2">Loading…</p></div></section>
-  <section class="pvs"><h3>Kanji in this word</h3><div class="kin">${ks.map(c=>{const k=KM.get(c),p=a&&a.find(x=>x.c===c);return `<button class="kcard" data-k="${esc(c)}"><span class="mc kc" lang="ja">${esc(c)}</span><span class="kt"><b>${esc(k[4].slice(0,2).join(', '))}</b><span>N${k[1]} · ${k[2]} strokes</span>${p&&p.type!=='?'?`<span class="use ${p.type}" style="margin:0">${esc(p.v)}, ${TY[p.type]}</span>`:'<span class="use irr" style="margin:0">part of a special reading</span>'}</span></button>`}).join('')}</div></section>
+  ${ks.length?''+`<section class="pvs"><h3>Kanji in this word</h3><div class="kin">${ks.map(c=>{const k=KM.get(c),p=a&&a.find(x=>x.c===c);return `<button class="kcard" data-k="${esc(c)}"><span class="mc kc" lang="ja">${esc(c)}</span><span class="kt"><b>${esc(k[4].slice(0,2).join(', '))}</b><span>N${k[1]} · ${k[2]} strokes</span>${p&&p.type!=='?'?`<span class="use ${p.type}" style="margin:0">${esc(p.v)}, ${TY[p.type]}</span>`:'<span class="use irr" style="margin:0">part of a special reading</span>'}</span></button>`}).join('')}</div></section>`:''}
   ${more.map(m=>m.L.length?`<section class="pvs"><h3>More words with ${esc(m.c)}</h3><ul class="mini">${m.L.map(x=>`<li><button data-w="${esc(x[0])}" data-wr="${esc(x[1])}"><span class="mc" lang="ja">${esc(x[0])}</span><span class="r" lang="ja">${readingLine(x,m.c,align(x[0],x[1]))}</span><span class="m">${esc(gloss(x))}</span></button></li>`).join('')}</ul></section>`:'').join('')}
  </div>`;
- loadEx(w).then(L=>{const d=$('#sents');if(d&&st.view==='word'&&st.word===w[0])d.innerHTML=sentBlock(L,w[0],3)})}
+ loadEx(w).then(L=>{const d=$('#sents');if(d&&st.view==='word'&&st.word===w[0])d.innerHTML=sentBlock(L,disp(w),3)})}
 
 /* ---------- parts and look-alikes ---------- */
 let PARTS=null;
@@ -1198,17 +1274,23 @@ function partsBand(c){
 
 /* ---------- extra clicks: navigation, tabs, view options, word reviews, parts finder ---------- */
 function extraClick(e){
+ const sl=e.target.closest('[data-setlv]');if(sl){st.level=+sl.dataset.setlv;store.set('level',st.level);levels();grid();updateBadge();if(mview==='quiz')quizStart();else if(mview==='review')startReview();else if(st.view==='progress'){const sc=$('#entry').scrollTop;entry();$('#entry').scrollTop=sc}return true}
+ const cj=e.target.closest('[data-cj]');if(cj){st.cjSel=cj.dataset.cj+'|'+cj.dataset.cjr;st.cjFrom=cj.closest('.cjlist')?st.cjFrom:'link';showView('conj');return true}
+ const cjt=e.target.closest('[data-cjt]');if(cjt){st.cjType=cjt.dataset.cjt;store.set('cjType',st.cjType);cjList();return true}
+ const cjl=e.target.closest('[data-cjl]');if(cjl){st.cjLv=+cjl.dataset.cjl;cjList();return true}
  const t=e.target.closest('[data-tab]');if(t){st.tab=t.dataset.tab;store.set('tab',st.tab);const sc=$('#entry').scrollTop;entry();$('#entry').scrollTop=sc;return true}
  const rs=e.target.closest('[data-reset]');if(rs){const k=rs.dataset.reset;const D={maxLv:1,rmode:'ruby',sort:'freq',jlptOnly:false,hideMean:false};
   if(k==='rf')st.rf=null;else{st[k]=D[k];store.set(k==='sort'?'sort':k,st[k])}st.page=0;revealed.clear();const sc=$('#entry').scrollTop;entry();$('#entry').scrollTop=sc;return true}
  const rd=e.target.closest('[data-rad]');if(rd&&!rd.disabled){const p=rd.dataset.rad;st.rsel=st.rsel||[];st.rsel=st.rsel.includes(p)?st.rsel.filter(x=>x!==p):[...st.rsel,p];const sc=$('#entry').scrollTop;entry();$('#entry').scrollTop=sc;return true}
- const wr=e.target.closest('[data-wr]');if(wr){openWord(wr.dataset.w,wr.dataset.wr);return true}
+ const wr=e.target.closest('[data-wr]');if(wr){st.conjKey=wr.dataset.ck||null;openWord(wr.dataset.w,wr.dataset.wr);if(st.conjKey)setTimeout(()=>{const r=document.getElementById('cf-'+st.conjKey);if(r)r.scrollIntoView({block:'center'})},60);return true}
  const cf=e.target.closest('[data-cfg]');if(cf&&mview==='settings'){const [k,v]=cf.dataset.cfg.split(':');cfg[k]=+v;store.set('cfg',cfg);updateBadge();settingsView();return true}
  const th=e.target.closest('[data-theme-set]');if(th&&mview==='settings'){theme=th.dataset.themeSet;store.set('theme',theme);applyTheme();settingsView();return true}
  const id=e.target.closest('button')?.id;if(!id)return false;
  if(id==='nav-settings'||id==='nav-settings2'){settingsView();return true}
  if(id==='nav-weak'){showView('weak');return true}
  if(id==='nav-parts'){showView('radicals');return true}
+ if(id==='nav-conj'){showView('conj');return true}
+ if(id==='nav-kanji'){showView('kanji');return true}
  if(id==='nav-progress'){showView('progress');return true}
  if(id==='rad-clear'){st.rsel=[];entry();return true}
  if(id==='weak-practise'){startCram(weakList().slice(0,20).map(x=>x[0]));return true}
@@ -1219,6 +1301,74 @@ function extraClick(e){
 
 /* ---------- search helpers ---------- */
 function kanaOf(q){if(/[ぁ-ゖァ-ヺー]/.test(q))return kata2hira(q);if(/^[a-z' -]+$/i.test(q)&&window.wanakana){const h=wanakana.toHiragana(q.replace(/[\s']/g,''));return /^[ぁ-ゖー]+$/.test(h)?h:null}return null}
+/* ---------- conjugation ---------- */
+const KINDNAME={godan:'Godan verb (う-verb)',ichidan:'Ichidan verb (る-verb)',suru:'する verb',kuru:'Irregular verb (来る)','i-adjective':'い-adjective','na-adjective':'な-adjective'};
+const romaji=r=>{try{return window.wanakana?wanakana.toRomaji(r):''}catch(e){return ''}};
+const disp=w=>w[6]?w[1]:w[0];
+function conjOf(w){try{return window.Conj&&w[8]?Conj.conjugate(disp(w),w[1],w[8]):null}catch(e){return null}}
+function cjSplit(f,b,cap){let i=0;const m=Math.min(f.length,Math.max(0,b.length-cap));while(i<m&&f[i]===b[i])i++;return i}
+function cjMark(f,b,cap){const i=cjSplit(f,b,cap);return esc(f.slice(0,i))+(i<f.length?`<span class="en">${esc(f.slice(i))}</span>`:'')}
+function conjSection(w){
+ const c=conjOf(w);if(!c)return '';
+ const B=Array.isArray(c.base)?c.base:[disp(w),w[1]];
+ const cap=c.kind==='na-adjective'?0:(c.kind==='suru'||c.kind==='kuru'||/(する|くる|来る)$/.test(B[0]))?2:1;
+ const rro=f=>{const i=cjSplit(f.r,B[1],cap),a=romaji(f.r.slice(0,i)),e=romaji(f.r.slice(i));return esc(a)+(e?`<span class="en">${esc(e)}</span>`:'')};
+ const lv=['N5','N4','N3'].filter(l=>c.forms.some(f=>f.lv===l));
+ const row=f=>`<li class="cf${st.conjKey===f.key?' hl':''}" id="cf-${esc(f.key)}"><span class="cl"><b>${esc(f.label)}</b><small>${esc(f.note)}</small></span>
+  <span class="cj" lang="ja"><span class="cw mc">${cjMark(f.w,B[0],/来る$/.test(B[0])?1:cap)}</span>${f.w!==f.r?`<span class="cr">${cjMark(f.r,B[1],cap)}</span>`:''}</span>
+  <span class="cro">${rro(f)}</span><button class="play sm" data-say="${esc(f.r)}" aria-label="Play ${esc(f.r)}">${SPK}</button></li>`;
+ return `<section class="pvs conj"><h3>Conjugation <span class="ckind">${esc(KINDNAME[c.kind]||c.kind)}</span></h3>
+  ${c.note?`<p class="sub2 cnote">${esc(c.note)}</p>`:''}
+  <p class="clegend"><span>The plain part stays the same in every form. The coloured part is the ending that changes.</span></p>
+  ${lv.map(l=>`<div class="cgrp l${l[1]}"><h4><span class="lvtag">${l}</span>${l==='N5'?'Basic forms':l==='N4'?'Forms added at N4':'Forms added at N3'}</h4><ul>${c.forms.filter(f=>f.lv===l).map(row).join('')}</ul></div>`).join('')}
+  <p class="sub2">Forms are generated from the word’s type in JMdict. Levels show where each form is usually taught.</p></section>`}
+/* ---------- conjugation page ---------- */
+const CJTYPE={all:w=>/[giskan]/.test(w[8]),verb:w=>/[gik]/.test(w[8])||/s/.test(w[8])&&w[1].endsWith('する'),suru:w=>/s/.test(w[8])&&!w[1].endsWith('する'),adj:w=>/[an]/.test(w[8])&&!/[giks]/.test(w[8])};
+function cjCandidates(){
+ const q=(st.cjQ||'').trim();
+ if(q){const kana=kanaOf(q),out=[],seen=new Set(),push=w=>{const k=wkey(w);if(!seen.has(k)&&conjOf(w)){seen.add(k);out.push(w)}};
+  W.filter(w=>w[8]&&(w[0]===q||disp(w)===q||(kana&&kata2hira(w[1])===kana))).sort((a,b)=>((b[3]||0)-(a[3]||0))||((b[9]||0)-(a[9]||0))||((b[6]||0)-(a[6]||0))||(b[4]-a[4])).forEach(push);
+  for(const h of conjSearch(q))push(W[h.i]);
+  for(const w of W){if(out.length>=60)break;if(!w[8]||!/[giskan]/.test(w[8]))continue;
+   if(w[0].startsWith(q)||(kana&&kata2hira(w[1]).startsWith(kana))||(/^[a-z ]{3,}$/i.test(q)&&new RegExp('\\b'+q,'i').test(gloss(w))))push(w)}
+  return out}
+ const lv=st.cjLv||st.level,f=CJTYPE[st.cjType||'verb']||CJTYPE.all;
+ return W.filter(w=>w[8]&&w[3]===lv&&f(w)).slice(0,400)}
+function cjList(){
+ const L=cjCandidates(),box=$('#cjlist');if(!box)return;
+ if(!st.cjSel||!L.some(w=>wkey(w)===st.cjSel))st.cjSel=st.cjFrom==='link'&&st.cjSel?st.cjSel:(L[0]?wkey(L[0]):null);
+ document.querySelectorAll('[data-cjt]').forEach(b=>b.setAttribute('aria-pressed',String((st.cjType||'verb')===b.dataset.cjt)));
+ document.querySelectorAll('[data-cjl]').forEach(b=>b.setAttribute('aria-pressed',String((st.cjLv||st.level)===+b.dataset.cjl)));
+ $('#cjcount').textContent=st.cjQ?`${L.length} match${L.length===1?'':'es'}`:`${L.length} N${st.cjLv||st.level} ${({verb:'verbs',suru:'する nouns',adj:'adjectives',all:'words'})[st.cjType||'verb']}`;
+ box.innerHTML=L.length?L.map(w=>{const c=conjOf(w);return `<li><button data-cj="${esc(w[0])}" data-cjr="${esc(w[1])}" aria-current="${wkey(w)===st.cjSel}"><span class="mc" lang="ja">${esc(disp(w))}</span><span class="r" lang="ja">${w[6]?'kanji: '+esc(w[0]):w[0]===w[1]?'':esc(w[1])}</span><span class="m">${esc(gloss(w))}</span><span class="kd">${esc((KINDNAME[c.kind]||'').replace(/ \(.*\)/,''))}${w[6]?' · usually kana':''}</span></button></li>`}).join(''):'<li class="empty">No verbs or adjectives match. Try the dictionary form or romaji, like taberu.</li>';
+ cjTable()}
+function cjTable(){const t=$('#cjtab');if(!t)return;const w=st.cjSel&&wordByKey(st.cjSel);
+ if(!w){t.innerHTML='<p class="sub2">Pick a word to see its forms.</p>';return}
+ t.innerHTML=`<div class="cjhead"><div><div class="wbig mc sm" lang="ja">${w[6]||w[0]===w[1]?esc(w[1]):wordRuby(w)}</div><p>${esc(w[2].split(';').slice(0,2).join('; '))}${w[6]?`<br><small class="sub2">Usually written in kana. Kanji spelling: <span lang="ja">${esc(w[0])}</span></small>`:''}</p></div><div class="row"><button class="play" data-say="${esc(w[1])}" aria-label="Listen">${SPK}</button><button class="btn" data-w="${esc(w[0])}" data-wr="${esc(w[1])}">Word page</button></div></div>${conjSection(w)}`;
+ if(st.conjKey){const r=document.getElementById('cf-'+st.conjKey);if(r)r.scrollIntoView({block:'center'})}
+ const cur=document.querySelector('.cjlist [aria-current=true]');if(cur)cur.scrollIntoView({block:'nearest'})}
+function conjView(){
+ const el=$('#entry');
+ el.innerHTML=`<button class="btn back" id="back">Back to index</button>
+ <div class="pv cjv">
+  <header class="pvh"><h2>Conjugation</h2><p>Every form of a verb or adjective, grouped by the JLPT level where it’s taught. Search by any form: taberu, 食べた, やめろ.</p></header>
+  <div class="cjtools">
+   <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="cjq" type="search" placeholder="Search a verb or adjective" value="${esc(st.cjQ||'')}" autocomplete="off" aria-label="Search verbs and adjectives"></label>
+   <div class="seg" role="group" aria-label="Word type">${[['verb','Verbs'],['suru','する nouns'],['adj','Adjectives']].map(([v,t])=>`<button data-cjt="${v}">${t}</button>`).join('')}</div>
+   <div class="seg" role="group" aria-label="JLPT level">${LV.map(n=>`<button data-cjl="${n}">N${n}</button>`).join('')}</div>
+  </div>
+  <div class="cjlay"><div class="cjside"><p class="sub2" id="cjcount"></p><ul class="cjlist" id="cjlist"></ul></div><div class="cjtab" id="cjtab"></div></div>
+ </div>`;
+ cjList();st.cjFrom=null}
+document.addEventListener('input',e=>{if(e.target.id==='cjq'){st.cjQ=e.target.value;st.cjFrom=null;st.cjSel=null;st.conjKey=null;clearTimeout(window._cjt);window._cjt=setTimeout(()=>{cjList();const h=conjSearch(st.cjQ.trim());if(h[0]){st.conjKey=h[0].key;cjTable()}},150)}});
+let CF=null;
+function conjIndex(){if(CF)return CF;CF=new Map();
+ W.forEach((w,i)=>{const c=conjOf(w);if(!c)return;for(const f of c.forms){if(f.key==='dict'||f.key==='da')continue;
+  for(const k of new Set([f.w,kata2hira(f.r)])){let a=CF.get(k);if(!a)CF.set(k,a=[]);if(a.length<6)a.push({i,key:f.key,label:f.label})}}});
+ return CF}
+function conjSearch(q){if(!q)return[];const kana=kanaOf(q),keys=[q];if(kana)keys.push(kana);
+ if(!keys.some(k=>/[ぁ-ゖ]/.test(k)&&[...k].length>=2))return[];
+ const idx=conjIndex(),out=[],seen=new Set();for(const k of keys)for(const h of (idx.get(k)||[])){const id=h.i+h.key;if(!seen.has(id)){seen.add(id);out.push(h)}}return out.slice(0,12)}
 function wordSearch(q){
  if(!q)return[];const kana=kanaOf(q),hasK=/[一-龯々]/.test(q),latin=/^[a-z' -]+$/i.test(q);
  if(hasK&&[...q].filter(isK).length<2&&q.length<2)return[];
@@ -1261,7 +1411,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{const id=e.target.id;const keep=()=>{const sc=$('#entry').scrollTop;entry();$('#entry').scrollTop=sc};
 });
 let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{st.q=e.target.value.trim();levels();grid();
- const ch=[...st.q].filter(isK);if(st.q.length>=2&&WI.has(st.q)&&!narrow())openWord(st.q);else if(ch.length===1&&st.q.length===1)open(ch[0]);else if(narrow())document.body.classList.remove('detail')},180)});
+ const ch=[...st.q].filter(isK);const cs0=conjSearch(st.q);if(st.q.length>=2&&WI.has(st.q)&&!narrow())openWord(st.q);else if(cs0.length===1&&!narrow()){st.conjKey=cs0[0].key;const w=W[cs0[0].i];openWord(w[0],w[1]);setTimeout(()=>{const r=document.getElementById('cf-'+st.conjKey);if(r)r.scrollIntoView({block:'center'})},60)}else if(ch.length===1&&st.q.length===1)open(ch[0]);else if(narrow())document.body.classList.remove('detail')},180)});
 document.addEventListener('keydown',e=>{
  if((e.ctrlKey||e.metaKey)&&(e.key==='b'||e.key==='B')){e.preventDefault();toggleNav();return}
  if((e.ctrlKey||e.metaKey)&&['=','+','-','0'].includes(e.key)){e.preventDefault();if(e.key==='0'){zi=2;applyZoom()}else zoomBy(e.key==='-'?-1:1);return}
@@ -1272,6 +1422,8 @@ document.addEventListener('keydown',e=>{
  if(e.key==='['){if(st.page>0)goPage(st.page-1);return}
  if(e.key==='r'||e.key==='R'){startReview();return}
  if(e.key==='q'||e.key==='Q'){quizStart();return}
+ if(e.key==='c'||e.key==='C'){showView('conj');return}
+ if(e.key==='k'||e.key==='K'){showView('kanji');return}
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
   const L=list();const i=L.findIndex(k=>k[0]===st.cur);if(i<0)return;
   const n=L[i+(e.key==='ArrowRight'?1:-1)];if(n){e.preventDefault();open(n[0])}}});
@@ -1281,7 +1433,7 @@ Promise.all([fetch('kanji.json').then(r=>r.json()),fetch('words.json').then(r=>r
  W.forEach((x,i)=>{for(const c of new Set(x[0]))if(KM.has(c)){let a=IDX.get(c);if(!a)IDX.set(c,a=[]);a.push(i)}});
  if(!st.cur||!KM.has(st.cur))st.cur=K.find(x=>x[1]===st.level)[0];
  if(!narrow())document.body.classList.add('detail');
- levels();grid();entry();updateBadge();idxOpts();
+ levels();grid();entry();updateBadge();idxOpts();navState();
  fetch('parts.json').then(r=>r.json()).then(p=>{PARTS=p;if(st.view!=='word'&&st.view!=='progress'){updateBadge();const sc=$('#entry').scrollTop;entry();$('#entry').scrollTop=sc}}).catch(()=>{});
  fetch('strokes.json').then(r=>r.json()).then(s=>{ST=s;const sc=$('#entry').scrollTop;entry();$('#entry').scrollTop=sc}).catch(()=>{});
 }).catch(()=>{$('#entry').innerHTML='<div class="empty">The kanji data didn’t load. Reload the app to try again.</div>';$('#gtitle').textContent='Not loaded'});
